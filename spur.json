@@ -1,0 +1,14 @@
+{
+  "name": "document-sign",
+  "version": "1.0.0",
+  "description": "Reusable tenant-scoped document signing and approval workflow module for Spur projects",
+  "go_package": "github.com/ranakdinesh/spur-documentsign",
+  "private": true,
+  "status": "alpha",
+  "requires": ["http", "db", "identity"],
+  "has_sqlc": true,
+  "config_struct": "DocumentSignConfig",
+  "config_env_prefix": "DOCUMENT_SIGN_",
+  "app_field": "DocumentSign *documentsign.Module",
+  "manifest_source": "pkg/permissions"
+}
