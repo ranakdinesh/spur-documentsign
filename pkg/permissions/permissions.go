@@ -1,6 +1,6 @@
 package permissions
 
-import identity "github.com/ranakdinesh/spur-identity"
+import templatemodule "github.com/ranakdinesh/spur-template/pkg/module"
 
 const (
 	ModuleCode        = "document_sign"
@@ -57,17 +57,17 @@ func Keys() []string {
 	return keys
 }
 
-func Manifest() identity.Manifest {
-	perms := make([]identity.ManifestPermission, 0, len(Catalog))
+func Manifest() templatemodule.Manifest {
+	perms := make([]templatemodule.ManifestPermission, 0, len(Catalog))
 	for _, permission := range Catalog {
-		perms = append(perms, identity.ManifestPermission{Slug: permission.Key, Description: permission.Description})
+		perms = append(perms, templatemodule.ManifestPermission{Slug: permission.Key, Description: permission.Description})
 	}
-	return identity.Manifest{
+	return templatemodule.Manifest{
 		Name:        ModuleName,
 		Code:        ModuleCode,
 		Description: ModuleDescription,
 		Permissions: perms,
-		RoleTemplates: []identity.ManifestRoleTemplate{
+		RoleTemplates: []templatemodule.ManifestRoleTemplate{
 			{Code: "DOCUMENT_SIGN_ADMIN", Name: "Document Sign Admin", Description: "Manage document sign storage, templates, workflows, requests, and audit.", Permissions: Keys()},
 			{Code: "DOCUMENT_SIGN_USER", Name: "Document Sign User", Description: "Create, view, act on, and download document sign requests.", Permissions: []string{ProvidersView, ProvidersSync, TemplatesList, WorkflowsList, RequestsList, RequestsCreate, RequestsView, RequestsAct, RequestsDownload}},
 			{Code: "DOCUMENT_SIGN_SIGNER", Name: "Document Sign Signer", Description: "View and act on assigned document sign requests.", Permissions: []string{RequestsView, RequestsAct, RequestsDownload}},

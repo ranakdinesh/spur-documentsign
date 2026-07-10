@@ -22,7 +22,7 @@ import (
 	"github.com/ranakdinesh/spur-documentsign/internal/logging"
 	"github.com/ranakdinesh/spur-documentsign/pkg/permissions"
 	"github.com/ranakdinesh/spur-documentsign/sql/migrations"
-	identity "github.com/ranakdinesh/spur-identity"
+	templatemodule "github.com/ranakdinesh/spur-template/pkg/module"
 	"github.com/rs/zerolog"
 )
 
@@ -56,7 +56,7 @@ type Options struct {
 
 type Module struct {
 	Services *Services
-	Manifest identity.Manifest
+	Manifest templatemodule.Manifest
 
 	handler *handlers.Handler
 }
@@ -96,7 +96,7 @@ func New(ctx context.Context, opt Options) (*Module, error) {
 	return &Module{Services: &Services{DocumentSign: svc}, Manifest: permissions.Manifest(), handler: h}, nil
 }
 
-func (m *Module) GetManifest() identity.Manifest {
+func (m *Module) GetManifest() templatemodule.Manifest {
 	if m == nil {
 		return permissions.Manifest()
 	}
